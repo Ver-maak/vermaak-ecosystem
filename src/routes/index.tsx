@@ -89,7 +89,7 @@ function Home() {
                 height={1200}
                 className="aspect-[4/5] w-full object-cover"
               />
-              <div className="absolute -bottom-6 -left-6 hidden bg-accent px-6 py-5 text-accent-foreground lg:block">
+              <div className="absolute -bottom-6 -left-6 hidden bg-accent px-6 py-5 text-accent-foreground bg-ribbon lg:block">
                 <p className="font-display text-2xl font-medium tracking-tight">
                   {(ventures ?? []).length || 6} ventures
                 </p>

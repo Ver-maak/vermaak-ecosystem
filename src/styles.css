@@ -6,8 +6,8 @@
 
 /*
  * Vermaak design system.
- * Warm bone paper, deep forest ink, clay accent.
- * Display: Manrope. Body: Source Sans 3.
+ * Brand Guidelines v1.0: Vermaak Navy, Cloud, Vermaak Blue, Sky Cyan.
+ * Display: Alegreya Sans. Body: Inter.
  */
 
 @theme inline {
@@ -19,8 +19,8 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
 
-  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Alegreya Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -50,7 +50,10 @@
   --color-moss: var(--moss);
   --color-mist: var(--mist);
   --color-grey: var(--grey);
-  --color-clay: var(--clay);
+  --color-cyan: var(--cyan);
+  --color-midnight: var(--midnight);
+  --color-link: var(--link);
+  --color-success: var(--success);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -70,50 +73,57 @@
 :root {
   --radius: 0.25rem;
 
-  /* Vermaak brand: sky blue #299ACB, steel blue #246797, deep navy #224677, mist #A0D6ED, plus cool greys */
-  --background: oklch(0.975 0.003 240);
-  --foreground: oklch(0.24 0.045 255);
-  --card: oklch(0.995 0.001 240);
-  --card-foreground: oklch(0.24 0.045 255);
-  --popover: oklch(0.995 0.001 240);
-  --popover-foreground: oklch(0.24 0.045 255);
+  /* Brand Guidelines v1.0 core palette */
+  --background: #f4f6fa; /* Cloud */
+  --foreground: #171c41; /* Vermaak Navy */
+  --card: #ffffff;
+  --card-foreground: #171c41;
+  --popover: #ffffff;
+  --popover-foreground: #171c41;
 
-  --primary: oklch(0.38 0.085 255);
-  --primary-foreground: oklch(0.985 0.003 240);
-  --secondary: oklch(0.935 0.006 240);
-  --secondary-foreground: oklch(0.24 0.045 255);
-  --muted: oklch(0.935 0.006 240);
-  --muted-foreground: oklch(0.5 0.015 250);
-  --accent: oklch(0.6 0.115 235);
-  --accent-foreground: oklch(0.99 0.003 240);
-  --destructive: oklch(0.55 0.2 27);
-  --destructive-foreground: oklch(0.985 0.003 240);
-  --border: oklch(0.24 0.045 255 / 11%);
-  --input: oklch(0.24 0.045 255 / 18%);
-  --ring: oklch(0.6 0.115 235);
+  --primary: #171c41;
+  --primary-foreground: #ffffff;
+  --secondary: #dde1ec;
+  --secondary-foreground: #171c41;
+  --muted: #eaedf4;
+  --muted-foreground: #4b5275; /* Slate */
+  --accent: #279bd1; /* Vermaak Blue */
+  --accent-foreground: #171c41; /* navy on blue passes WCAG */
+  --destructive: #b3303f;
+  --destructive-foreground: #ffffff;
+  --border: #dde1ec; /* Mist */
+  --input: #c9cfdf;
+  --ring: #279bd1;
 
-  --ink: oklch(0.22 0.05 258);
-  --ink-foreground: oklch(0.965 0.006 240);
-  --clay: oklch(0.72 0.14 65);
-  --sand: oklch(0.925 0.007 245);
-  --moss: oklch(0.5 0.09 240);
-  --mist: oklch(0.85 0.06 225);
-  --grey: oklch(0.62 0.01 250);
+  --ink: #171c41;
+  --ink-foreground: #ffffff;
+  --clay: #93590a;
+  --sand: #e8ebf3;
+  --moss: #233466; /* Deep Indigo */
+  --mist: #dde1ec;
+  --grey: #4b5275;
+  --cyan: #1faad9;
+  --midnight: #01062b;
+  --link: #1f6f9f;
+  --success: #1e7a4f;
 
-  --chart-1: oklch(0.6 0.115 235);
-  --chart-2: oklch(0.5 0.09 240);
-  --chart-3: oklch(0.38 0.085 255);
-  --chart-4: oklch(0.85 0.06 225);
-  --chart-5: oklch(0.72 0.14 65);
+  --gradient-ribbon: linear-gradient(135deg, #1faad9, #279bd1 45%, #233466);
+  --gradient-night: linear-gradient(160deg, #171c41, #31365f);
 
-  --sidebar: oklch(0.22 0.05 258);
-  --sidebar-foreground: oklch(0.965 0.006 240);
-  --sidebar-primary: oklch(0.6 0.115 235);
-  --sidebar-primary-foreground: oklch(0.99 0.003 240);
-  --sidebar-accent: oklch(0.29 0.05 256);
-  --sidebar-accent-foreground: oklch(0.965 0.006 240);
-  --sidebar-border: oklch(0.965 0.006 240 / 12%);
-  --sidebar-ring: oklch(0.6 0.115 235);
+  --chart-1: #279bd1;
+  --chart-2: #1faad9;
+  --chart-3: #233466;
+  --chart-4: #171c41;
+  --chart-5: #4b5275;
+
+  --sidebar: #171c41;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #279bd1;
+  --sidebar-primary-foreground: #171c41;
+  --sidebar-accent: #233466;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 12%);
+  --sidebar-ring: #279bd1;
 }
 
 .dark {
@@ -154,7 +164,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
   }
 
@@ -184,17 +194,17 @@
 
 @utility display-xl {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
   font-size: clamp(2.75rem, 7.5vw, 5.75rem);
 }
 
 @utility display-lg {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   font-size: clamp(2.25rem, 5vw, 3.75rem);
 }
 
@@ -213,4 +223,14 @@
 @utility reveal-in {
   opacity: 1;
   transform: none;
+}
+
+/* Night gradient for navy hero panels and covers */
+@utility bg-night {
+  background-image: var(--gradient-night);
+}
+
+/* Ribbon gradient for highlights (never body text) */
+@utility bg-ribbon {
+  background-image: var(--gradient-ribbon);
 }

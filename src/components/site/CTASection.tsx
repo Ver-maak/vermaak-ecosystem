@@ -16,7 +16,7 @@ export function CTASection({
   to?: "/contact" | "/ecosystem" | "/services";
 }) {
   return (
-    <section className="bg-ink text-ink-foreground">
+    <section className="bg-ink bg-night text-ink-foreground">
       <div className="shell flex flex-col justify-between gap-10 py-24 lg:flex-row lg:items-center">
         <div className="max-w-2xl">
           <p className="eyebrow text-ink-foreground/45">{eyebrow}</p>
