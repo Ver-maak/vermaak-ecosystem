@@ -45,6 +45,7 @@ export const Route = createFileRoute("/insights/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
         { property: "og:url", content: url },
         ...(image
           ? [
@@ -80,7 +81,7 @@ function ArticleNotFound() {
     <SiteLayout>
       <div className="shell py-32">
         <h1 className="display-lg">This article isn't available.</h1>
-        <Link to="/insights" className="mt-8 inline-flex items-center gap-2 text-sm hover:text-accent">
+        <Link to="/insights" className="mt-8 inline-flex items-center gap-2 text-sm hover:text-link">
           <ArrowLeft className="size-4" /> Back to insights
         </Link>
       </div>
@@ -93,7 +94,7 @@ function ArticleError() {
     <SiteLayout>
       <div className="shell py-32">
         <h1 className="display-lg">This article didn't load.</h1>
-        <Link to="/insights" className="mt-8 inline-flex items-center gap-2 text-sm hover:text-accent">
+        <Link to="/insights" className="mt-8 inline-flex items-center gap-2 text-sm hover:text-link">
           <ArrowLeft className="size-4" /> Back to insights
         </Link>
       </div>
@@ -120,7 +121,7 @@ function ArticlePage() {
     <SiteLayout>
       <article>
         <header className="shell max-w-4xl py-16 lg:py-24">
-          <Link to="/insights" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent">
+          <Link to="/insights" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-link">
             <ArrowLeft className="size-4" /> Insights
           </Link>
           <div className="mt-10 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">

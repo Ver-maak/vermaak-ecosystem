@@ -15,7 +15,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
         <div className="aspect-[4/5] w-full bg-sand" aria-hidden="true" />
       )}
       <h3 className="mt-5 font-display text-xl font-medium tracking-tight">{member.name}</h3>
-      {member.position ? <p className="text-sm text-accent">{member.position}</p> : null}
+      {member.position ? <p className="text-sm text-link">{member.position}</p> : null}
       {member.bio ? (
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
       ) : null}
@@ -25,7 +25,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
           target="_blank"
           rel="noreferrer"
           aria-label={`${member.name} on LinkedIn`}
-          className="mt-4 inline-flex size-9 items-center justify-center rounded-full border border-border hover:text-accent"
+          className="mt-4 inline-flex size-9 items-center justify-center rounded-full border border-border hover:text-link"
         >
           <Linkedin className="size-4" />
         </a>

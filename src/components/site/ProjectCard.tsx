@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-          {project.sector ? <span className="text-accent">{project.sector}</span> : null}
+          {project.sector ? <span className="text-link">{project.sector}</span> : null}
           {project.year ? <span>{project.year}</span> : null}
         </div>
         <h3 className="mt-4 font-display text-2xl font-medium tracking-tight">{project.name}</h3>
@@ -55,7 +55,7 @@ export function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noreferrer"
             onClick={() => trackEvent("project_view", { project: project.slug })}
-            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium hover:text-link"
           >
             Read the case study
             <ArrowUpRight className="size-4" />

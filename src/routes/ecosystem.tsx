@@ -15,6 +15,8 @@ const DESCRIPTION =
 export const Route = createFileRoute("/ecosystem")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },

@@ -7,6 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Sign in — Vermaak" },
       { name: "description", content: "Sign in to manage Vermaak website content." },
       { property: "og:title", content: "Sign in — Vermaak" },

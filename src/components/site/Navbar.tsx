@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/Logo";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -28,12 +29,12 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="shell flex h-[4.5rem] items-center justify-between">
+      <div className="shell flex h-24 items-center justify-between">
         <Link to="/" className="font-display text-2xl font-semibold tracking-tight">
           <Logo className="h-11" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
           {LINKS.map((link) => (
             <Link
               key={link.to}
@@ -55,21 +56,21 @@ export function Navbar() {
           >
             Explore Vermaak
           </Link>
-          <button
+          <Button variant="outline" size="icon"
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
+          </Button>
         </div>
       </div>
 
       <div
         className={cn(
-          "overflow-hidden border-t border-border bg-background lg:hidden",
+          "overflow-hidden border-t border-border bg-background xl:hidden",
           open ? "max-h-[80vh]" : "max-h-0 border-t-0",
         )}
       >
@@ -80,7 +81,7 @@ export function Navbar() {
               to={link.to}
               onClick={() => setOpen(false)}
               activeOptions={{ exact: link.to === "/" }}
-              activeProps={{ className: "text-accent" }}
+              activeProps={{ className: "text-link" }}
               className="border-b border-border py-3.5 font-display text-xl last:border-b-0"
             >
               {link.label}

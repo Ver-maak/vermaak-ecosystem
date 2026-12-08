@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const STYLES: Record<VentureStatus, string> = {
   active: "bg-ink text-ink-foreground",
-  developing: "bg-accent/15 text-accent border border-accent/40",
+  developing: "bg-accent/15 text-link border border-accent/40",
   coming_soon: "border border-dashed border-foreground/35 text-muted-foreground",
 };
 

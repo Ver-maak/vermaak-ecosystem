@@ -47,7 +47,7 @@ export function VentureCard({ venture, index }: { venture: Venture; index: numbe
           target="_blank"
           rel="noreferrer"
           onClick={() => trackEvent("external_venture_click", { venture: venture.slug })}
-          className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium hover:text-accent"
+          className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium hover:text-link"
         >
           {venture.cta_label ?? `Visit ${venture.name}`}
           <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -56,7 +56,7 @@ export function VentureCard({ venture, index }: { venture: Venture; index: numbe
         <a
           href="/contact"
           onClick={() => trackEvent("venture_click", { venture: venture.slug })}
-          className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-accent"
+          className="mt-7 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-link"
         >
           {venture.cta_label ?? "Start a conversation"}
           <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

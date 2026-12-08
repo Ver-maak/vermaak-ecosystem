@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
@@ -23,6 +24,7 @@ export function CTASection({
           <h2 className="display-lg mt-5">{title}</h2>
           <p className="mt-6 max-w-lg leading-relaxed text-ink-foreground/60">{body}</p>
         </div>
+        <Button asChild className="h-auto shadow-none">
         <Link
           to={to}
           onClick={() => trackEvent("cta_click", { cta: ctaLabel, place: "cta_section" })}
@@ -31,6 +33,7 @@ export function CTASection({
           {ctaLabel}
           <ArrowRight className="size-4" />
         </Link>
+        </Button>
       </div>
     </section>
   );

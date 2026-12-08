@@ -14,6 +14,8 @@ const DESCRIPTION =
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
@@ -52,7 +54,7 @@ function ServicesPage() {
             <Reveal key={service.id} delay={index * 40}>
               <article className="grid gap-8 py-14 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <span className="eyebrow text-accent">
+                  <span className="eyebrow text-link">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h2 className="mt-4 font-display text-3xl font-medium tracking-tight">
@@ -95,7 +97,7 @@ function ServicesPage() {
 
                   <Link
                     to="/contact"
-                    className="mt-9 inline-flex items-center gap-2 text-sm font-medium hover:text-accent"
+                    className="mt-9 inline-flex items-center gap-2 text-sm font-medium hover:text-link"
                   >
                     Discuss a Project
                     <ArrowRight className="size-4" />

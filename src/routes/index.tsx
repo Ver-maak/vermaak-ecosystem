@@ -24,6 +24,8 @@ const DESCRIPTION =
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
@@ -49,18 +51,18 @@ function Home() {
     <SiteLayout>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
-        <div className="shell grid gap-14 pt-16 pb-20 lg:grid-cols-12 lg:pt-24 lg:pb-28">
+        <div className="shell grid gap-8 pt-8 pb-12 lg:grid-cols-12 lg:gap-14 lg:pt-16 lg:pb-20">
           <div className="lg:col-span-7">
             <Reveal>
               <p className="eyebrow">Technology · Talent · Markets · Systems</p>
-              <h1 className="display-xl mt-7">
+              <h1 className="display-xl mt-5 lg:mt-7">
                 Building Africa's Creative and Digital Future
                 <span className="text-accent">.</span>
               </h1>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground lg:mt-8">
                 Vermaak is a technology company building talent, markets and systems for Africa’s digital and creative economy. Our work brings together technology, creativity and entrepreneurship to make innovation more accessible and create lasting economic opportunities.
               </p>
-              <div className="mt-10 flex flex-wrap gap-4">
+              <div className="mt-6 flex flex-wrap gap-4 lg:mt-10">
                 <Link
                   to="/ecosystem"
                   onClick={() => trackEvent("cta_click", { cta: "Explore Our Ecosystem", place: "hero" })}
@@ -87,9 +89,9 @@ function Home() {
                 alt="Creative and technology professionals collaborating in a Vermaak studio"
                 width={1920}
                 height={1200}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-[7/5] w-full object-cover"
               />
-              <div className="absolute -bottom-6 -left-6 hidden bg-accent px-6 py-5 text-accent-foreground bg-ribbon lg:block">
+              <div className="absolute -bottom-6 -left-6 hidden bg-accent px-6 py-5 text-accent-foreground lg:block">
                 <p className="font-display text-2xl font-medium tracking-tight">
                   {(ventures ?? []).length || 6} ventures
                 </p>

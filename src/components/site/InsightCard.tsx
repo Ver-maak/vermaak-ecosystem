@@ -17,7 +17,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
         )}
       </Link>
       <div className="mt-5 flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
-        {insight.category ? <span className="text-accent">{insight.category}</span> : null}
+        {insight.category ? <span className="text-link">{insight.category}</span> : null}
         <span>
           {new Date(insight.published_at).toLocaleDateString("en-GB", {
             day: "numeric",
@@ -30,7 +30,7 @@ export function InsightCard({ insight }: { insight: Insight }) {
         <Link
           to="/insights/$slug"
           params={{ slug: insight.slug }}
-          className="hover:text-accent"
+          className="hover:text-link"
         >
           {insight.title}
         </Link>

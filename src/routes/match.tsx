@@ -63,7 +63,7 @@ function MatchPage() {
   return (
     <SiteLayout>
       <section className="shell py-20 lg:py-28">
-        <p className="eyebrow text-accent">Find your fit</p>
+        <p className="eyebrow text-link">Find your fit</p>
         <h1 className="display-lg mt-5 max-w-3xl">Tell us where you're headed. We'll show you how Vermaak can help.</h1>
         <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">
           Share your goals and get recommendations for the Vermaak ventures, services and programmes most relevant to you.
@@ -145,14 +145,14 @@ function MatchPage() {
                             target="_blank"
                             rel="noreferrer"
                             onClick={() => trackEvent("external_venture_click", { venture: r.slug })}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-link"
                           >
                             Visit {r.name} <ArrowUpRight className="size-4" />
                           </a>
                         ) : (
                           <Link
                             to={r.kind === "venture" ? "/ecosystem" : r.kind === "service" ? "/services" : "/contact"}
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-link"
                           >
                             Learn more <ArrowRight className="size-4" />
                           </Link>

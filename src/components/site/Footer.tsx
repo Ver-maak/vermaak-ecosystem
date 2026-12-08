@@ -31,9 +31,9 @@ export function Footer() {
       <div className="shell py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="inline-block rounded-md bg-card px-4 py-3">
-              <Logo className="h-12" />
-            </p>
+            <div className="py-6">
+              <Logo variant="reverse" className="h-12" />
+            </div>
             <p className="mt-5 max-w-xs leading-relaxed text-ink-foreground/60">
               {settingValue(map, "footer_tagline")}
             </p>

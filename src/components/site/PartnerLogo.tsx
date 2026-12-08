@@ -15,7 +15,7 @@ export function PartnerLogo({ partner }: { partner: Partner }) {
   return (
     <div className="flex h-24 items-center justify-center border border-border bg-card px-6">
       {partner.website_url ? (
-        <a href={partner.website_url} target="_blank" rel="noreferrer" className="hover:text-accent">
+        <a href={partner.website_url} target="_blank" rel="noreferrer" className="hover:text-link">
           {content}
         </a>
       ) : (

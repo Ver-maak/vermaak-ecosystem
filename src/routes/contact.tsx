@@ -22,6 +22,8 @@ const SOCIALS = [
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
@@ -57,7 +59,7 @@ function ContactPage() {
             <p className="eyebrow">Reach us</p>
             <a
               href={`mailto:${settingValue(map, "contact_email")}`}
-              className="mt-5 block font-display text-2xl tracking-tight hover:text-accent"
+              className="mt-5 block font-display text-2xl tracking-tight hover:text-link"
             >
               {settingValue(map, "contact_email")}
             </a>
@@ -81,7 +83,7 @@ function ContactPage() {
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-muted-foreground hover:text-accent"
+                    className="text-muted-foreground hover:text-link"
                   >
                     {social.label}
                   </a>
