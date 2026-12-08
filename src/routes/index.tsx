@@ -14,7 +14,13 @@ import { StatsSection } from "@/components/site/StatsSection";
 import { AreasOfWork } from "@/components/site/AreasOfWork";
 import { CTASection } from "@/components/site/CTASection";
 import { NewsletterSection } from "@/components/site/NewsletterSection";
-import { venturesQuery, projectsQuery, insightsQuery, partnersQuery } from "@/lib/cms";
+import {
+  ecosystemVentures,
+  venturesQuery,
+  projectsQuery,
+  insightsQuery,
+  partnersQuery,
+} from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
 
 const TITLE = "Vermaak | Building Africa's Creative & Digital Future";
@@ -43,7 +49,7 @@ function Home() {
   const { data: insights } = useQuery(insightsQuery);
   const { data: partners } = useQuery(partnersQuery);
 
-  const featuredVentures = (ventures ?? []).slice(0, 3);
+  const featuredVentures = ecosystemVentures(ventures).slice(0, 3);
   const featuredProjects = (projects ?? []).filter((p) => p.featured).slice(0, 3);
   const latestInsights = (insights ?? []).filter((i) => i.published).slice(0, 3);
 
@@ -93,7 +99,7 @@ function Home() {
               />
               <div className="absolute -bottom-6 -left-6 hidden bg-accent px-6 py-5 text-accent-foreground lg:block">
                 <p className="font-display text-2xl font-medium tracking-tight">
-                  {(ventures ?? []).length || 6} ventures
+                  {ecosystemVentures(ventures).length || 6} ventures
                 </p>
                 <p className="text-xs uppercase tracking-[0.18em] opacity-80">One ecosystem</p>
               </div>

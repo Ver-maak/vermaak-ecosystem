@@ -54,6 +54,7 @@ const COLLECTIONS: Collection[] = [
       { name: "logo_url", label: "Logo URL" },
       { name: "cover_image_url", label: "Cover image URL" },
       { name: "featured", label: "Featured", type: "boolean" },
+      { name: "show_in_ecosystem", label: "Show in ecosystem", type: "boolean" },
       { name: "display_order", label: "Display order", type: "number" },
     ],
   },

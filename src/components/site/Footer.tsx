@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "@/components/site/Logo";
 import { useQuery } from "@tanstack/react-query";
-import { settingsQuery, settingValue, venturesQuery } from "@/lib/cms";
+import { ecosystemVentures, settingsQuery, settingValue, venturesQuery } from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
 
 const SITE_LINKS = [
@@ -66,7 +66,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <p className="eyebrow mb-5 text-ink-foreground/45">Ventures</p>
             <ul className="space-y-3 text-sm">
-              {(ventures ?? []).map((venture) =>
+              {ecosystemVentures(ventures).map((venture) =>
                 venture.url ? (
                   <li key={venture.id}>
                     <a

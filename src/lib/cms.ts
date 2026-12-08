@@ -33,6 +33,14 @@ export const venturesQuery = queryOptions({
     ),
 });
 
+/**
+ * Ventures that belong to the public ecosystem listing. Some offerings are
+ * products under another part of Vermaak and are switched off here in the CMS.
+ */
+export function ecosystemVentures(ventures: Venture[] | undefined): Venture[] {
+  return (ventures ?? []).filter((venture) => venture.show_in_ecosystem);
+}
+
 export const projectsQuery = queryOptions({
   queryKey: ["projects"],
   queryFn: async () =>

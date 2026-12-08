@@ -6,11 +6,11 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Reveal } from "@/components/site/Reveal";
 import { VentureCard } from "@/components/site/VentureCard";
 import { StatusBadge } from "@/components/site/StatusBadge";
-import { venturesQuery } from "@/lib/cms";
+import { ecosystemVentures, venturesQuery } from "@/lib/cms";
 
 const TITLE = "The Vermaak Ecosystem | Ventures Across Africa's Digital Economy";
 const DESCRIPTION =
-  "One ecosystem. Multiple platforms. A shared ambition. Explore Vermaak's ventures across learning, consulting, events, creative work and digital products.";
+  "One ecosystem. Multiple platforms. A shared ambition. Explore Vermaak's ventures across learning, consulting, events and creative work.";
 
 export const Route = createFileRoute("/ecosystem")({
   head: () => ({
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/ecosystem")({
 
 function EcosystemPage() {
   const { data: ventures } = useQuery(venturesQuery);
-  const list = ventures ?? [];
+  const list = ecosystemVentures(ventures);
 
   return (
     <SiteLayout>
@@ -50,9 +50,11 @@ function EcosystemPage() {
           </Reveal>
 
           <div className="mt-12 flex flex-wrap gap-3">
-            <StatusBadge status="active" />
-            <StatusBadge status="developing" />
-            <StatusBadge status="coming_soon" />
+            {(["active", "developing", "coming_soon"] as const)
+              .filter((status) => list.some((venture) => venture.status === status))
+              .map((status) => (
+                <StatusBadge key={status} status={status} />
+              ))}
           </div>
         </div>
       </header>

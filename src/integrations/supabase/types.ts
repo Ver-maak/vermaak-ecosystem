@@ -406,6 +406,7 @@ export type Database = {
           logo_url: string | null
           name: string
           short_description: string | null
+          show_in_ecosystem: boolean
           slug: string
           status: Database["public"]["Enums"]["venture_status"]
           updated_at: string
@@ -425,6 +426,7 @@ export type Database = {
           logo_url?: string | null
           name: string
           short_description?: string | null
+          show_in_ecosystem?: boolean
           slug: string
           status?: Database["public"]["Enums"]["venture_status"]
           updated_at?: string
@@ -443,6 +445,7 @@ export type Database = {
           logo_url?: string | null
           name?: string
           short_description?: string | null
+          show_in_ecosystem?: boolean
           slug?: string
           status?: Database["public"]["Enums"]["venture_status"]
           updated_at?: string
