@@ -15,6 +15,13 @@
       "when": 1796706180721,
       "tag": "0001_venture_ecosystem_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796797196281,
+      "tag": "0002_ecosystem_partners_email_update",
+      "breakpoints": true
     }
   ]
 }

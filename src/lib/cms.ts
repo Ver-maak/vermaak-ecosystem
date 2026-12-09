@@ -109,7 +109,7 @@ export const settingsQuery = queryOptions({
 
 /** Defaults used before the CMS values load, so nothing renders empty. */
 export const SETTING_FALLBACKS: Record<string, string> = {
-  contact_email: "hello@vermaak.africa",
+  contact_email: "info@vermaak.africa",
   footer_tagline: "Building Africa's Creative and Digital Future.",
 };
 
