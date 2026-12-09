@@ -22,6 +22,7 @@ import {
   partnersQuery,
 } from "@/lib/cms";
 import { trackEvent } from "@/lib/analytics";
+import { digitalProducts as selectDigitalProducts } from "@/lib/digital-products";
 
 const TITLE = "Vermaak | Building Africa's Creative & Digital Future";
 const DESCRIPTION =
@@ -50,6 +51,7 @@ function Home() {
   const { data: partners } = useQuery(partnersQuery);
 
   const featuredVentures = ecosystemVentures(ventures).slice(0, 3);
+  const digitalProducts = selectDigitalProducts(ventures);
   const featuredProjects = (projects ?? []).filter((p) => p.featured).slice(0, 3);
   const latestInsights = (insights ?? []).filter((i) => i.published).slice(0, 3);
 
@@ -160,6 +162,23 @@ function Home() {
           ))}
         </div>
       </section>
+
+      {digitalProducts.length > 0 ? (
+        <section aria-labelledby="digital-products-heading" className="border-y border-border bg-sand/40">
+          <div className="shell py-24 lg:py-32">
+            <SectionHeading
+              eyebrow="Vermaak Digital"
+              title={<span id="digital-products-heading">Digital products</span>}
+              subtitle="Owned platforms and tools from Vermaak Digital."
+            />
+            <div className="mt-14 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
+              {digitalProducts.map((product, index) => (
+                <VentureCard key={product.id} venture={product} index={index} />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <AreasOfWork />
 
