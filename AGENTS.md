@@ -13,4 +13,6 @@
 
 - Keep logo artwork in immutable asset pointers and choose the supplied reverse variant on dark surfaces; this preserves the locked brand artwork without colour filters or enclosing boxes.
 
+- Resolve official logo pointers against the public Lovable asset origin in `src/lib/brand-assets.ts`; Netlify does not serve Lovable's relative asset infrastructure paths.
+
 - Select homepage digital products explicitly in a browser-safe helper independently of ecosystem visibility; hiding a venture from the ecosystem does not automatically classify it as a product.
